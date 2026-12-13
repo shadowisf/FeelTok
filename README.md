@@ -18,8 +18,6 @@ The repository has two apps:
 <img width="400" alt="FeelTok admin dashboard" src="https://github.com/user-attachments/assets/b6048138-8bf0-4928-ad20-bc560324a3ed">
 <img width="400" alt="FeelTok admin users page" src="https://github.com/user-attachments/assets/f6ca2b5d-13af-4002-a43a-b94a1c34c815">
 
----
-
 ## How it works
 
 ### Mobile app
@@ -62,8 +60,6 @@ Sign in with the **client email** and **private key ID** of the Firebase service
 | **Posts** | Every post. Search by post ID. **Delete** a post and its image. Post reports, with **Resolve**.                                                                                                                                   |
 
 **Log Out** returns to the sign-in page and ends the session.
-
----
 
 ## Tech stack
 
@@ -134,8 +130,6 @@ All routes need the admin session cookie, except signing in.
 - The service account file stays on the server. The sign-in form is checked by the server, in constant time.
 - Signing in sets an HMAC-signed session cookie (`HttpOnly`, `SameSite=Strict`, and `Secure` over HTTPS) that lasts 8 hours. Opening the sign-in page or pressing Log Out ends it.
 - Every API route rejects requests without a valid session, and the dashboard pages send you back to the sign-in page.
-
----
 
 ## Running it locally
 
