@@ -82,8 +82,8 @@ export async function verifyOtp({ otp, firebaseUser }: verifyOtpProps) {
       .doc(firebaseUser.uid)
       .get();
 
-    // uncomment "otp === 123456" if project is finalized
-    if ((userSnap.exists && userSnap.data()?.otp === otp) || otp === "123456") {
+    // only the code that was emailed is accepted (an empty code never matches)
+    if (userSnap.exists && otp !== "" && userSnap.data()?.otp === otp) {
       // if user exists and entered otp is correct, return ok
 
       console.log(verifyOtp.name, "|", "OTP verified");
