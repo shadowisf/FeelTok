@@ -12,8 +12,10 @@ export default function Index() {
 
   const router = useRouter();
 
-  const serviceAccount = require("../../serviceAccount.json");
-  const { private_key_id, client_email } = serviceAccount;
+  // opening the sign-in page (also where "Log Out" leads) ends the session
+  useEffect(() => {
+    fetch("/api/signIn", { method: "DELETE" });
+  }, []);
 
   useEffect(() => {
     function checkEmailAndPasswordFields() {
@@ -31,10 +33,17 @@ export default function Index() {
     checkEmailAndPasswordFields();
   }, [clientEmail, privateKeyID]);
 
-  function handleSignIn(event: { preventDefault: () => void }) {
+  async function handleSignIn(event: { preventDefault: () => void }) {
     event.preventDefault();
 
-    if (clientEmail === client_email && privateKeyID === private_key_id) {
+    // the credentials are checked on the server, so the service account
+    // is never sent to the browser
+    const response = await fetch("/api/signIn", {
+      method: "POST",
+      body: JSON.stringify({ clientEmail, privateKeyID }),
+    });
+
+    if (response.ok) {
       router.replace("/dashboard/home");
     }
   }

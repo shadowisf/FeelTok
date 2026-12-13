@@ -1,10 +1,20 @@
 import Link from "next/link";
 import { defaultIcons, defaultImages } from "@/constants/icons";
 import "@/app/styles.css";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { SESSION_COOKIE, isValidSession } from "@/utils/adminSession";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // send anyone who isn't signed in back to the sign-in page
+  const cookieStore = await cookies();
+
+  if (!isValidSession(cookieStore.get(SESSION_COOKIE)?.value)) {
+    redirect("/");
+  }
+
   return (
     <html>
       <body>

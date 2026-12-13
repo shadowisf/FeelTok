@@ -1,9 +1,13 @@
+import { isSignedIn, unauthorized } from "@/utils/adminSession";
 import { initAdmin } from "@/utils/firebaseAdmin";
 import { getFirestore } from "firebase-admin/firestore";
 
 // Fetch all posts
 export async function POST(req: Request) {
   try {
+    // only a signed-in admin may use this route
+    if (!isSignedIn(req)) return unauthorized();
+
     // initialize admin
     await initAdmin();
 
